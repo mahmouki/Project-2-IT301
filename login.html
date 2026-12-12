@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BandTrack Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="signin-box">
+  <header>
+    <h1>BandTrack</h1>
+    <p>Manager Login</p>
+  </header>
+
+  <div class="box">
+    <div id="signin-msg" class="notice">Log in with your manager account</div>
+
+    <form id="signin-form">
+      <label for="signin-email">Email *</label>
+      <input type="email" id="signin-email" required>
+
+      <label for="signin-password">Password *</label>
+      <input type="password" id="signin-password" required>
+
+      <button type="submit" id="signin-btn" class="primary-btn">Log In</button>
+      <a href="index.html" class="back-link">Back to student view</a>
+    </form>
+  </div>
+</div>
+
+<script type="module">
+  import { auth, persistenceReady } from "./firebase.js";
+  import { signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+  const form = document.getElementById("signin-form");
+  const msgBox = document.getElementById("signin-msg");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = document.getElementById("signin-email").value.trim();
+    const pw = document.getElementById("signin-password").value;
+
+    if (!email || !pw) {
+      msgBox.textContent = "Fill in email and password first";
+      return;
+    }
+
+    try {
+      await persistenceReady;
+      await signInWithEmailAndPassword(auth, email, pw);
+      msgBox.textContent = "Logged in!";
+      location.replace("manager.html");
+    } catch (err) {
+      msgBox.textContent = "Couldn't log in (" + err.code + ")";
+    }
+  });
+</script>
+
+</body>
+</html>

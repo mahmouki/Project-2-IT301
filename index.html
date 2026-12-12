@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BandTrack</title>
+<link rel="stylesheet" href="style.css">
+<script type="module">
+  import { initStudentPage } from "./firebase.js";
+  initStudentPage();
+</script>
+</head>
+
+<body>
+
+<header class="top-bar">
+  <div>
+    <h1>BandTrack</h1>
+    <p>Band Gear &amp; Instrument Tracker</p>
+  </div>
+  <a class="signin-link" href="login.html">Manager Login</a>
+</header>
+
+<div class="row">
+  <div class="box stat"><b>Total Gear</b><span id="s-total-count">0</span></div>
+  <div class="box stat"><b>Available</b><span id="s-available-count">0</span></div>
+  <div class="box stat"><b>Checked Out</b><span id="s-checked-out-count">0</span></div>
+  <div class="box stat"><b>Repair / Service</b><span id="s-repair-count">0</span></div>
+</div>
+
+<div class="row">
+  <div class="box full">
+    <h2>Inventory List</h2>
+
+    <div class="filters">
+      <input type="text" id="s-search-input" placeholder="Search...">
+      <select id="s-filter-category">
+        <option value="All">All Categories</option>
+        <option value="Brass">Brass</option>
+        <option value="Woodwind">Woodwind</option>
+        <option value="Percussion">Percussion</option>
+        <option value="Color Guard">Color Guard</option>
+      </select>
+      <select id="s-filter-status">
+        <option value="All">All Statuses</option>
+        <option value="Available">Available</option>
+        <option value="Checked Out">Checked Out</option>
+        <option value="Needs Repair">Needs Repair</option>
+        <option value="Out for Service">Out for Service</option>
+      </select>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th><th>Serial #</th><th>Category</th>
+          <th>Status</th><th>Date</th>
+        </tr>
+      </thead>
+      <tbody id="s-inventory-list">
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</body>
+</html>

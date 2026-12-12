@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BandTrack Manager</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="manager-page" hidden>
+  <header class="top-bar">
+    <div>
+      <h1>BandTrack</h1>
+      <p>Band Gear &amp; Instrument Tracker</p>
+    </div>
+    <button type="button" id="logout-btn" class="signin-link">Log Out</button>
+  </header>
+
+  <div class="row">
+    <div class="box stat"><b>Total Gear</b><span id="total-count">0</span></div>
+    <div class="box stat"><b>Available</b><span id="available-count">0</span></div>
+    <div class="box stat"><b>Checked Out</b><span id="checked-out-count">0</span></div>
+    <div class="box stat"><b>Repair / Service</b><span id="repair-count">0</span></div>
+  </div>
+
+  <div class="row">
+    <div class="box left">
+      <h2 id="form-title">Add / Edit Gear</h2>
+      <div id="msg" class="notice">Status updates pop up here</div>
+
+      <form id="equipment-form">
+        <input type="hidden" id="record-id">
+
+        <label for="item-name">Item Name *</label>
+        <input type="text" id="item-name" required>
+
+        <label for="serial-number">Serial # *</label>
+        <input type="text" id="serial-number" required>
+
+        <label for="category">Category *</label>
+        <select id="category" required>
+          <option value="">Select</option>
+          <option value="Brass">Brass</option>
+          <option value="Woodwind">Woodwind</option>
+          <option value="Percussion">Percussion</option>
+          <option value="Color Guard">Color Guard</option>
+        </select>
+
+        <label for="status">Status *</label>
+        <select id="status" required>
+          <option value="Available">Available</option>
+          <option value="Checked Out">Checked Out</option>
+          <option value="Needs Repair">Needs Repair</option>
+          <option value="Out for Service">Out for Service</option>
+        </select>
+
+        <label for="student-info">Student Name / ID</label>
+        <input type="text" id="student-info">
+
+        <label for="checkout-date">Checkout Date</label>
+        <input type="date" id="checkout-date">
+
+        <button type="submit" id="save-btn" class="primary-btn">Save</button>
+        <button type="reset" id="clear-btn">Clear</button>
+      </form>
+    </div>
+
+    <div class="box right">
+      <h2>Inventory List</h2>
+
+      <div class="filters">
+        <input type="text" id="search-input" placeholder="Search...">
+        <select id="filter-category">
+          <option value="All">All Categories</option>
+          <option value="Brass">Brass</option>
+          <option value="Woodwind">Woodwind</option>
+          <option value="Percussion">Percussion</option>
+          <option value="Color Guard">Color Guard</option>
+        </select>
+        <select id="filter-status">
+          <option value="All">All Statuses</option>
+          <option value="Available">Available</option>
+          <option value="Checked Out">Checked Out</option>
+          <option value="Needs Repair">Needs Repair</option>
+          <option value="Out for Service">Out for Service</option>
+        </select>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Item</th><th>Serial #</th><th>Category</th>
+            <th>Status</th><th>Student</th><th>Date</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="inventory-list">
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import { initManagerPage } from "./firebase.js";
+  initManagerPage();
+</script>
+
+</body>
+</html>
